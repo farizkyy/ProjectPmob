@@ -37,13 +37,29 @@ class ExpenseViewModel(private val dao: ExpenseDao) : ViewModel() {
         }
     }
 
+    val allExpenses: LiveData<List<Expense>> = dao.getAllExpenses()
+
     fun setFilterDate(date: Date) {
         _filterDate.value = date
     }
 
-    fun addExpense(amount: Double, category: String, date: Date) {
+    fun addExpense(
+        amount: Double, 
+        category: String, 
+        date: Date, 
+        latitude: Double? = null, 
+        longitude: Double? = null,
+        imageUrl: String? = null
+    ) {
         viewModelScope.launch {
-            dao.insertExpense(Expense(amount = amount, category = category, date = date))
+            dao.insertExpense(Expense(
+                amount = amount, 
+                category = category, 
+                date = date, 
+                latitude = latitude, 
+                longitude = longitude,
+                imageUrl = imageUrl
+            ))
         }
     }
 

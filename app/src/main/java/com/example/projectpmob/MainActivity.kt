@@ -13,12 +13,18 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.addExpenseButton.setOnClickListener {
+        // Updated ID based on the new layout design (MaterialCardView)
+        binding.addExpenseCard.setOnClickListener {
             startActivity(Intent(this, TambahPengeluaran::class.java))
         }
 
-        binding.viewSummaryButton.setOnClickListener {
+        // Updated ID based on the new layout design (MaterialCardView)
+        binding.viewSummaryCard.setOnClickListener {
             startActivity(Intent(this, SummaryActivity::class.java))
+        }
+
+        binding.viewMapCard.setOnClickListener {
+            startActivity(Intent(this, MapActivity::class.java))
         }
     }
 }

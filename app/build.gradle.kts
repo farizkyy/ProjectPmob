@@ -8,11 +8,11 @@ plugins {
 
 android {
     namespace = "com.example.projectpmob"
-    compileSdk = 36
+    compileSdk = 34
     defaultConfig {
         applicationId = "com.example.projectpmob"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -35,7 +35,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
-        dataBinding = true // Add this here
+        dataBinding = true
     }
 }
 
@@ -52,5 +52,13 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.livedata.ktx)
+    implementation(libs.play.services.location)
+    implementation(libs.cloudinary.android)
+    implementation(libs.osmdroid.android)
     ksp(libs.androidx.room.compiler)
+}
+
+// Fix for Duplicate Class errors (Guava/ListenableFuture)
+configurations.all {
+    exclude(group = "com.google.guava", module = "listenablefuture")
 }

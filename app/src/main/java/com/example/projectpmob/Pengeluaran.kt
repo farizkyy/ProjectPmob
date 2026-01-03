@@ -9,5 +9,8 @@ data class Expense(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val amount: Double,
     val category: String,
-    val date: Date = Date()
+    val date: Date = Date(),
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val imageUrl: String? = null // Added field for Cloudinary Image URL
 )

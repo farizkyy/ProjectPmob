@@ -16,4 +16,7 @@ interface ExpenseDao {
 
     @Query("SELECT * FROM Pengeluaran WHERE date >= :startOfMonth AND date < :endOfMonth")
     fun getExpensesForMonth(startOfMonth: Date, endOfMonth: Date): LiveData<List<Expense>>
+
+    @Query("SELECT * FROM Pengeluaran")
+    fun getAllExpenses(): LiveData<List<Expense>>
 }
